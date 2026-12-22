@@ -1,7 +1,10 @@
 # Secure Software Supply Chain — signed release gate
 
-**Portfolio reference lab · standalone repository · sandbox only**
+![Signed Release Verification — reference architecture](docs/engineering-architecture.svg)
 
+[Engineering design notes](docs/engineering-notes.md) · [Repository files](https://github.com/yeshpal-devops/secure-software-supply-chain)
+
+**Portfolio reference lab · standalone repository · sandbox only**
 
 Local release verification of a signed manifest that binds an immutable OCI image reference to an SBOM and vulnerability report by SHA-256. OpenSSL verifies the signature using an independently trusted public key. A high/critical finding, malformed metadata or digest mismatch fails the gate. This is a compact educational gate, not a replacement for Cosign, registry attestation, a real vulnerability scanner or enterprise trust policy.
 
@@ -24,6 +27,8 @@ Real integration: build reproducibly; generate an actual CycloneDX SBOM and scan
 
 ## Repository layout
 
+- `docs/engineering-architecture.svg` — architecture visual.
+- `docs/engineering-notes.md` — design, boundaries and verification.
 - `gate.py`
 - `test_gate.py`
 - `.github/workflows/verify.yml` — validation-only CI, no cloud credentials or deployment.
